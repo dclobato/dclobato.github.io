@@ -1,0 +1,5870 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Daniel Corrêa Lobato <daniel.lobato@ifsp.edu.br>">
+      
+      
+        <link rel="canonical" href="https://sites.lobato.org/programacao/obi/algoritmos/ordenacao_busca/ordenacao_biblioteca/">
+      
+      
+        <link rel="prev" href="../merge_sort/">
+      
+      
+        <link rel="next" href="../../matematica/crivo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Ordenação com a biblioteca padrão - Programação de computadores</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Lato";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../css/mermaid.css">
+    
+      <link rel="stylesheet" href="../../../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-R7W0FB8ZZ7"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-R7W0FB8ZZ7",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-R7W0FB8ZZ7",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ordenacao-com-a-biblioteca-padrao" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../../.." title="Programação de computadores" class="md-header__button md-logo" aria-label="Programação de computadores" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programação de computadores
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ordenação com a biblioteca padrão
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="orange"  aria-label="Ativar modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ativar modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Ativar modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Ativar modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Programação de computadores" class="md-nav__button md-logo" aria-label="Programação de computadores" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Programação de computadores
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apresentação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../porqueaprenderaprogramar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Por que aprender a programar?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../limites_da_ia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O papel (e os limites) dos assistentes de IA na aprendizagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../algoritmos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/tiposdeprocessamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de processamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/variaveis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variáveis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/dados_operacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dados e operações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/conversao_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representação e conversão entre bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/representacao_numerica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representação de dados numéricos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/fluxograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxogramas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/testedemesa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teste de mesa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/programas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do algoritmo ao programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algoritmos/complexidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complexidade de algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../desafios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desafios de lógica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../c/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A linguagem C
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A linguagem C
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/criacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criando um programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/expressoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões e sentenças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/tiposdedados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/memoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ponteiros e memória
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadeias de caracteres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/entrada_saida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrada e saída
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/fluxo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle de fluxo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/funcoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/estruturas_dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../c/biblioteca_c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Biblioteca de códigos em C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../cpp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A linguagem C++
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A linguagem C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/versoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++20 e C++23
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/criacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criando um programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/expressoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões e sentenças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/tiposdedados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/memoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ponteiros, referências e memória
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadeias de caracteres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/entrada_saida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrada e saída
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/fluxo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle de fluxo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/funcoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/oo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientação a objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../cpp/stl/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A biblioteca padrão (STL)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A biblioteca padrão (STL)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/stl/sequenciais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contêineres sequenciais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/stl/adaptadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilhas, filas e filas de prioridade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/stl/associativos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conjuntos e mapas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/stl/utilitarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pares, tuplas e tipos utilitários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/stl/algoritmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iteradores e algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/expressoes_regulares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões regulares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cpp/biblioteca_cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Biblioteca de códigos em C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../python/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A linguagem Python
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A linguagem Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/criacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criando um programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/expressoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões e sentenças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/oo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientação a objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/tiposdedados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/ducktyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Duck typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/entrada_saida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrada e saída
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipulação de JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/fluxo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle de fluxo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/funcoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/memoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gerenciamento de memória
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/expressoes_regulares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões regulares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../python/biblioteca_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Biblioteca de códigos em Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../exercicios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercícios selecionados
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercícios selecionados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../exercicios/operacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operações aritméticas e de atribuição
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../exercicios/tipos_de_dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../exercicios/selecao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de seleção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../exercicios/repeticao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de repetição e arranjos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../exercicios/competicao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questões de competição
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ementa da OBI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ementa da OBI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de computação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentos de computação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_2_1" id="__nav_10_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informática básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Informática básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../computacao/informatica/arquivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administração básica de arquivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../computacao/informatica/estrutura_computador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estrutura básica de um computador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../computacao/informatica/sistema_operacional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso básico de um sistema operacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_3" id="__nav_10_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos e estruturas de dados
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos e estruturas de dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_1" id="__nav_10_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estratégias de algoritmos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estratégias de algoritmos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estrategias/backtracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backtracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estrategias/divisao_conquista/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divisão e conquista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estrategias/forca_bruta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Força bruta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estrategias/gulosos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos gulosos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estrategias/iteracao_repeticao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iteração e repetição
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estrategias/programacao_dinamica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_2" id="__nav_10_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de dados
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estruturas de dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/conjunto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conjunto (set)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/dicionario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dicionário (map)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/fenwick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árvore de índices binários (Fenwick tree)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/fila_prioridades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fila de prioridades (heap binário)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/histograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histograma (vetor de frequências)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/pilha_fila/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilha e fila
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/representacao_grafos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representações de grafos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/segment_tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árvore de segmentos (segment tree)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/somas_parciais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Somas parciais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/sparse_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tabela esparsa (sparse table)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../estruturas/union_find/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conjuntos disjuntos (Union-Find)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_3" id="__nav_10_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de ordenação e busca
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de ordenação e busca
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../busca_binaria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Busca binária
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../counting_sort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenação por contagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dois_ponteiros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dois ponteiros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meet_in_the_middle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meet-in-the-middle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../merge_sort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge sort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenação com a biblioteca padrão
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenação com a biblioteca padrão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#os-tres-algoritmos-basicos-on2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os três algoritmos básicos -- \(O(n^2)\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Os três algoritmos básicos -- \(O(n^2)\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ordenacao-por-selecao-selection-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordenação por seleção (selection sort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordenacao-por-insercao-insertion-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordenação por inserção (insertion sort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordenacao-da-bolha-bubble-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordenação da bolha (bubble sort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#de-on2-para-algoritmos-eficientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De \(O(n^2)\) para algoritmos eficientes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="De \(O(n^2)\) para algoritmos eficientes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shellsort-insertion-sort-com-saltos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shellsort -- insertion sort com saltos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heapsort-selection-sort-com-uma-heap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heapsort -- selection sort com uma heap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quicksort-particionar-em-torno-de-um-pivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quicksort -- particionar em torno de um pivô
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcoes-de-comparacao-e-estabilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funções de comparação e estabilidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-cada-linguagem-usa-por-baixo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que cada linguagem usa por baixo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercícios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_4" id="__nav_10_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de matemática
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de matemática
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../matematica/crivo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crivo de Eratóstenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../matematica/divisao_tentativas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divisão por tentativas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../matematica/euclides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmo de Euclides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../matematica/exponenciacao_rapida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exponenciação rápida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../matematica/fatoracao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fatoração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_5" id="__nav_10_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de programação dinâmica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de programação dinâmica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/bitmask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica com máscara de bits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/contagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contagem com programação dinâmica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/dag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em DAGs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/intervalos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em intervalos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/jogos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em jogos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/lis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maior subsequência crescente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/mochila/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema da mochila
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pd/prefixos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em prefixos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_6" id="__nav_10_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos em grafos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos em grafos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/arvore_dfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicações da árvore de DFS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/arvore_geradora_minima/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árvore geradora mínima
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/bellman_ford_floyd_warshall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bellman-Ford e Floyd-Warshall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/bfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Busca em largura (BFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/componentes_fortemente_conexas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Componentes fortemente conexas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/dfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Busca em profundidade (DFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/dijkstra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmo de Dijkstra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grafos/ordenacao_topologica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenação topológica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_7" id="__nav_10_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos em árvores
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos em árvores
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arvores/aumentacao_subarvores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aumentação de subárvores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arvores/binary_lifting_lca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binary lifting e LCA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arvores/diametro_centro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diâmetro e centro de árvore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arvores/grafos_funcionais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grafos funcionais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arvores/percursos_euler_tour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percursos e linearização de árvore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arvores/rerooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica com troca de raiz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arvores/small_to_large/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small-to-large
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_8" id="__nav_10_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de geometria
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de geometria
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/area_poligono/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Área de polígono
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/compressao_coordenadas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compressão de coordenadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/fecho_convexo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fecho convexo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/intersecao_retas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interseção de duas retas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/ponto_em_poligono/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ponto em polígono
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/produtos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produto escalar e vetorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/representacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vetores, retas e segmentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometria/varredura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Técnicas de varredura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../boas_praticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boas práticas de programação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#os-tres-algoritmos-basicos-on2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os três algoritmos básicos -- \(O(n^2)\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Os três algoritmos básicos -- \(O(n^2)\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ordenacao-por-selecao-selection-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordenação por seleção (selection sort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordenacao-por-insercao-insertion-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordenação por inserção (insertion sort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordenacao-da-bolha-bubble-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordenação da bolha (bubble sort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#de-on2-para-algoritmos-eficientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De \(O(n^2)\) para algoritmos eficientes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="De \(O(n^2)\) para algoritmos eficientes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shellsort-insertion-sort-com-saltos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shellsort -- insertion sort com saltos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heapsort-selection-sort-com-uma-heap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heapsort -- selection sort com uma heap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quicksort-particionar-em-torno-de-um-pivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quicksort -- particionar em torno de um pivô
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcoes-de-comparacao-e-estabilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funções de comparação e estabilidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-cada-linguagem-usa-por-baixo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que cada linguagem usa por baixo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercícios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+
+
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ordenacao-com-a-biblioteca-padrao">Ordenação com a biblioteca padrão<a class="headerlink" href="#ordenacao-com-a-biblioteca-padrao" title="Permanent link">&para;</a></h1>
+<p>Este tópico faz parte de <em>Algoritmos e estruturas de dados › Algoritmos de ordenação e busca</em> na <a href="../../../">ementa da OBI</a> e pode ser cobrado a partir do <strong>Nível Mirim</strong>. Veja também o texto correspondente nas notas de cada linguagem: <a href="../../../../c/funcoes/#ordenando-com-qsort" title="Em C"><img alt="C" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" width="24" /></a> <a href="../../../../cpp/stl/algoritmos/#ordenacao" title="Em C++"><img alt="C++" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" width="24" /></a> <a href="../../../../python/biblioteca_python/#ordenacao" title="Em Python"><img alt="Python" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="24" /></a></p>
+<p><strong>Ordenar</strong> uma sequência é reorganizar os seus elementos em uma ordem bem definida -- crescente, decrescente, alfabética ou segundo qualquer critério de comparação. Em uma sequência ordenada, elementos iguais ficam lado a lado, o menor e o maior estão nas pontas, a mediana está no meio e é possível usar <a href="../busca_binaria/">busca binária</a> e a <a href="../dois_ponteiros/">técnica de dois ponteiros</a>. Por isso, ordenar os dados costuma ser o primeiro passo da solução de muitos problemas: nas provas, você chama a função da biblioteca padrão da sua linguagem, em <span class="arithmatex">\(O(n \log n)\)</span>, passando uma função de comparação quando a ordem natural não basta.</p>
+<p>Para entender <strong>por que</strong> a biblioteca padrão consegue ordenar <span class="arithmatex">\(10^5\)</span> elementos em uma fração de segundo -- e como ela é construída por dentro --, vale percorrer o caminho que vai dos três algoritmos elementares de <span class="arithmatex">\(O(n^2)\)</span> aos algoritmos clássicos que os refinam. Em todos os exemplos abaixo, ordenamos a mesma entrada: <strong><code>[5, 2, 8, 1, 9, 3]</code></strong>.</p>
+<h2 id="os-tres-algoritmos-basicos-on2">Os três algoritmos básicos -- <span class="arithmatex">\(O(n^2)\)</span><a class="headerlink" href="#os-tres-algoritmos-basicos-on2" title="Permanent link">&para;</a></h2>
+<p>Os algoritmos mais diretos -- já sistematizados nos primeiros levantamentos sobre ordenação em computadores eletrônicos<sup id="fnref:friend1956"><a class="footnote-ref" href="#fn:friend1956">1</a></sup> -- mantêm a sequência dividida em duas partes: uma parte já tratada e outra ainda por tratar. A cada passo, a parte tratada cresce um elemento, em até <span class="arithmatex">\(n\)</span> passos de custo <span class="arithmatex">\(O(n)\)</span> cada -- no total, <span class="arithmatex">\(O(n^2)\)</span> comparações no pior caso.</p>
+<h3 id="ordenacao-por-selecao-selection-sort">Ordenação por seleção (<em>selection sort</em>)<a class="headerlink" href="#ordenacao-por-selecao-selection-sort" title="Permanent link">&para;</a></h3>
+<p>Na posição <span class="arithmatex">\(i\)</span>, procura-se o <strong>menor elemento</strong> entre as posições <span class="arithmatex">\(i\)</span> e <span class="arithmatex">\(n - 1\)</span> e troca-se esse elemento com o da posição <span class="arithmatex">\(i\)</span>. O invariante é que as <span class="arithmatex">\(i\)</span> primeiras posições já guardam os <span class="arithmatex">\(i\)</span> menores elementos da sequência, em suas posições finais:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Selection sort</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a>PARA i DE 0 ATÉ n - 2 FAÇA
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a>    m ← posição do menor elemento em v[i..n - 1]
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>    troque v[i] e v[m]
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>FIM_PARA
+</span></code></pre></div></td></tr></table></div>
+<p>Sobre <code>[5, 2, 8, 1, 9, 3]</code>, o trecho destacado à esquerda já está na posição final:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Passo</th>
+<th style="text-align: left;">Menor no restante</th>
+<th style="text-align: left;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 0\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(1\)</span> (posição 3), troca com <span class="arithmatex">\(5\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>1</code></strong> <code>, 2, 8, 5, 9, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 1\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(2\)</span> (posição 1), fica no lugar</td>
+<td style="text-align: left;"><code>[</code> <strong><code>1, 2</code></strong> <code>, 8, 5, 9, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 2\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(3\)</span> (posição 5), troca com <span class="arithmatex">\(8\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>1, 2, 3</code></strong> <code>, 5, 9, 8]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 3\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(5\)</span> (posição 3), fica no lugar</td>
+<td style="text-align: left;"><code>[</code> <strong><code>1, 2, 3, 5</code></strong> <code>, 9, 8]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 4\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(8\)</span> (posição 5), troca com <span class="arithmatex">\(9\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>1, 2, 3, 5, 8, 9</code></strong> <code>]</code></td>
+</tr>
+</tbody>
+</table>
+<p>O <em>selection sort</em> faz no máximo <span class="arithmatex">\(n - 1\)</span> trocas, mas <strong>sempre</strong> faz <span class="arithmatex">\(\frac{n(n - 1)}{2}\)</span> comparações, mesmo que a sequência já esteja ordenada: para saber quem é o menor do restante, ele precisa olhar todos.</p>
+<h3 id="ordenacao-por-insercao-insertion-sort">Ordenação por inserção (<em>insertion sort</em>)<a class="headerlink" href="#ordenacao-por-insercao-insertion-sort" title="Permanent link">&para;</a></h3>
+<p>Como quem organiza cartas na mão, toma-se o elemento da posição <span class="arithmatex">\(i\)</span> e deslocam-se para a direita os elementos anteriores maiores que ele, até abrir o lugar onde ele se encaixa. O invariante é que o prefixo <code>v[0..i]</code> está ordenado entre si (embora seus elementos ainda possam mudar de lugar quando chegarem valores menores):</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Insertion sort</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span>
+<span class="normal"><a href="#__codelineno-1-7">7</a></span>
+<span class="normal"><a href="#__codelineno-1-8">8</a></span>
+<span class="normal"><a href="#__codelineno-1-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a>PARA i DE 1 ATÉ n - 1 FAÇA
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a>    chave ← v[i]
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a>    j ← i - 1
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a>    ENQUANTO j &gt;= 0 E v[j] &gt; chave FAÇA
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a>        v[j + 1] ← v[j]
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a>        j ← j - 1
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7"></a>    FIM_ENQUANTO
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8"></a>    v[j + 1] ← chave
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9"></a>FIM_PARA
+</span></code></pre></div></td></tr></table></div>
+<p>Sobre <code>[5, 2, 8, 1, 9, 3]</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Passo</th>
+<th style="text-align: center;">Carta inserida</th>
+<th style="text-align: left;">Prefixo ordenado após a inserção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">início</td>
+<td style="text-align: center;">--</td>
+<td style="text-align: left;"><code>[</code> <strong><code>5</code></strong> <code>, 2, 8, 1, 9, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 1\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(2\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>2, 5</code></strong> <code>, 8, 1, 9, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 2\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(8\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>2, 5, 8</code></strong> <code>, 1, 9, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 3\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(1\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>1, 2, 5, 8</code></strong> <code>, 9, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 4\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(9\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>1, 2, 5, 8, 9</code></strong> <code>, 3]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(i = 5\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(3\)</span></td>
+<td style="text-align: left;"><code>[</code> <strong><code>1, 2, 3, 5, 8, 9</code></strong> <code>]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Quando o elemento já é maior ou igual ao anterior (casos do <span class="arithmatex">\(8\)</span> e do <span class="arithmatex">\(9\)</span>), o laço interno não executa nenhuma vez. Por isso, em uma sequência <strong>já ordenada ou quase ordenada</strong>, o <em>insertion sort</em> faz apenas <span class="arithmatex">\(O(n)\)</span> comparações -- e, para vetores muito pequenos (dezenas de elementos), ele tem tão pouca sobrecarga que supera algoritmos assintoticamente melhores.</p>
+<h3 id="ordenacao-da-bolha-bubble-sort">Ordenação da bolha (<em>bubble sort</em>)<a class="headerlink" href="#ordenacao-da-bolha-bubble-sort" title="Permanent link">&para;</a></h3>
+<p>Percorre-se a sequência comparando <strong>pares vizinhos</strong> <code>v[j]</code> e <code>v[j + 1]</code> e trocando-os quando estão fora de ordem<sup id="fnref:bubble"><a class="footnote-ref" href="#fn:bubble">2</a></sup>. Ao final da primeira passada, o maior elemento "borbulhou" até a última posição; a segunda passada leva o segundo maior até a penúltima, e assim por diante. Se uma passada inteira não fizer nenhuma troca, a sequência já está ordenada e o algoritmo pode parar:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bubble sort</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a>PARA p DE 0 ATÉ n - 2 FAÇA
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a>    trocou ← FALSO
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a>    PARA j DE 0 ATÉ n - 2 - p FAÇA
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a>        SE v[j] &gt; v[j + 1] ENTÃO
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a>            troque v[j] e v[j + 1]
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a>            trocou ← VERDADEIRO
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a>        FIM_SE
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8"></a>    FIM_PARA
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9"></a>    SE NÃO trocou ENTÃO PARE FIM_SE
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10"></a>FIM_PARA
+</span></code></pre></div></td></tr></table></div>
+<p>Sobre <code>[5, 2, 8, 1, 9, 3]</code>:</p>
+<ul>
+<li><strong>Passada 1</strong> (troca <span class="arithmatex">\((5,2)\)</span>, <span class="arithmatex">\((8,1)\)</span> e <span class="arithmatex">\((9,3)\)</span>): <code>[2, 5, 1, 8, 3,</code> <strong><code>9</code></strong> <code>]</code>;</li>
+<li><strong>Passada 2</strong> (troca <span class="arithmatex">\((5,1)\)</span> e <span class="arithmatex">\((8,3)\)</span>): <code>[2, 1, 5, 3,</code> <strong><code>8, 9</code></strong> <code>]</code>;</li>
+<li><strong>Passada 3</strong> (troca <span class="arithmatex">\((2,1)\)</span> e <span class="arithmatex">\((5,3)\)</span>): <code>[1, 2, 3,</code> <strong><code>5, 8, 9</code></strong> <code>]</code>;</li>
+<li><strong>Passada 4</strong>: nenhuma troca -- termina.</li>
+</ul>
+<h2 id="de-on2-para-algoritmos-eficientes">De <span class="arithmatex">\(O(n^2)\)</span> para algoritmos eficientes<a class="headerlink" href="#de-on2-para-algoritmos-eficientes" title="Permanent link">&para;</a></h2>
+<p>Cada um dos três algoritmos básicos tem um gargalo claro: o <em>insertion sort</em> move elementos de <strong>uma em uma</strong> posição; o <em>selection sort</em> gasta <span class="arithmatex">\(O(n)\)</span> <strong>do zero</strong> a cada passo para achar o próximo extremo; o <em>bubble sort</em> só compara <strong>vizinhos</strong>. Três algoritmos clássicos atacam exatamente esses gargalos.</p>
+<h3 id="shellsort-insertion-sort-com-saltos"><em>Shellsort</em> -- <em>insertion sort</em> com saltos<a class="headerlink" href="#shellsort-insertion-sort-com-saltos" title="Permanent link">&para;</a></h3>
+<p>O <em>insertion sort</em> é lento quando um elemento pequeno está longe do início (como o <span class="arithmatex">\(1\)</span> e o <span class="arithmatex">\(3\)</span> em <code>[5, 2, 8, 1, 9, 3]</code>), porque cada deslocamento anda só uma posição. O <strong><em>Shellsort</em></strong><sup id="fnref:shell1959"><a class="footnote-ref" href="#fn:shell1959">3</a></sup> aplica o <em>insertion sort</em> várias vezes, primeiro comparando elementos separados por um <strong>salto</strong> <span class="arithmatex">\(h &gt; 1\)</span> e diminuindo <span class="arithmatex">\(h\)</span> até terminar com <span class="arithmatex">\(h = 1\)</span>:</p>
+<ul>
+<li>Com <strong><span class="arithmatex">\(h = 3\)</span></strong> sobre <code>[5, 2, 8, 1, 9, 3]</code>, ordenam-se por inserção as três subfilas de posições <span class="arithmatex">\((0, 3)\)</span>, <span class="arithmatex">\((1, 4)\)</span> e <span class="arithmatex">\((2, 5)\)</span>: o par <span class="arithmatex">\((5, 1)\)</span> vira <span class="arithmatex">\((1, 5)\)</span>, <span class="arithmatex">\((2, 9)\)</span> já está em ordem e <span class="arithmatex">\((8, 3)\)</span> vira <span class="arithmatex">\((3, 8)\)</span>. Em <strong>duas trocas longas</strong>, o vetor passa a <code>[1, 2, 3, 5, 9, 8]</code> -- quase ordenado;</li>
+<li>Com <strong><span class="arithmatex">\(h = 1\)</span></strong>, é um <em>insertion sort</em> comum, que agora só precisa trocar o <span class="arithmatex">\(9\)</span> e o <span class="arithmatex">\(8\)</span> para chegar a <code>[1, 2, 3, 5, 8, 9]</code>.</li>
+</ul>
+<p>Quando a passada final (<span class="arithmatex">\(h = 1\)</span>) começa, nenhum elemento está longe do seu lugar, que é justamente o caso em que o <em>insertion sort</em> é quase linear.</p>
+<h3 id="heapsort-selection-sort-com-uma-heap"><em>Heapsort</em> -- <em>selection sort</em> com uma <em>heap</em><a class="headerlink" href="#heapsort-selection-sort-com-uma-heap" title="Permanent link">&para;</a></h3>
+<p>O <em>selection sort</em> faz <span class="arithmatex">\(n\)</span> buscas lineares pelo extremo do restante, gastando <span class="arithmatex">\(O(n)\)</span> em cada uma. O <strong><em>heapsort</em></strong><sup id="fnref:heapsort"><a class="footnote-ref" href="#fn:heapsort">4</a></sup> mantém a mesma ideia -- escolher repetidamente o extremo e colocá-lo na sua posição final --, mas substitui a busca linear por um <a href="../../estruturas/fila_prioridades/#o-que-e-um-heap-binario"><em>heap</em> binário</a>:</p>
+<ol>
+<li>Reorganiza o próprio vetor como um <strong><em>heap</em> de máximo</strong>, em <span class="arithmatex">\(O(n)\)</span>: o maior elemento fica na posição 0;</li>
+<li>Troca a posição 0 com a última posição do <em>heap</em>, reduz o tamanho do <em>heap</em> em 1 e faz o novo elemento da posição 0 <strong>descer</strong> em <span class="arithmatex">\(O(\log n)\)</span>, restaurando o <em>heap</em>.</li>
+</ol>
+<p>Sobre <code>[5, 2, 8, 1, 9, 3]</code>:</p>
+<ul>
+<li><strong>Monta o <em>max-heap</em></strong>: <code>[9, 5, 8, 1, 2, 3]</code> (o <span class="arithmatex">\(9\)</span> está na raiz; filhos do <span class="arithmatex">\(9\)</span> são <span class="arithmatex">\(5\)</span> e <span class="arithmatex">\(8\)</span>; filhos do <span class="arithmatex">\(5\)</span> são <span class="arithmatex">\(1\)</span> e <span class="arithmatex">\(2\)</span>; filho do <span class="arithmatex">\(8\)</span> é <span class="arithmatex">\(3\)</span>);</li>
+<li><strong>Extrai <span class="arithmatex">\(9\)</span></strong> para a posição 5 e restaura: <code>[8, 5, 3, 1, 2,</code> <strong><code>9</code></strong> <code>]</code>;</li>
+<li><strong>Extrai <span class="arithmatex">\(8\)</span></strong> para a posição 4 e restaura: <code>[5, 2, 3, 1,</code> <strong><code>8, 9</code></strong> <code>]</code>;</li>
+<li><strong>Extrai <span class="arithmatex">\(5\)</span></strong> para a posição 3 e restaura: <code>[3, 2, 1,</code> <strong><code>5, 8, 9</code></strong> <code>]</code>;</li>
+<li><strong>Extrai <span class="arithmatex">\(3\)</span></strong> para a posição 2 e restaura: <code>[2, 1,</code> <strong><code>3, 5, 8, 9</code></strong> <code>]</code>;</li>
+<li><strong>Extrai <span class="arithmatex">\(2\)</span></strong> para a posição 1: <code>[</code> <strong><code>1, 2, 3, 5, 8, 9</code></strong> <code>]</code>.</li>
+</ul>
+<p>Como cada uma das <span class="arithmatex">\(n - 1\)</span> extrações custa <span class="arithmatex">\(O(\log n)\)</span> e usa apenas o próprio vetor, o <em>heapsort</em> garante <strong><span class="arithmatex">\(O(n \log n)\)</span> no pior caso</strong> com <span class="arithmatex">\(O(1)\)</span> de memória auxiliar.</p>
+<h3 id="quicksort-particionar-em-torno-de-um-pivo"><em>Quicksort</em> -- particionar em torno de um pivô<a class="headerlink" href="#quicksort-particionar-em-torno-de-um-pivo" title="Permanent link">&para;</a></h3>
+<p>Em vez de colocar um único elemento no lugar por vez, o <strong><em>quicksort</em></strong><sup id="fnref:quicksort"><a class="footnote-ref" href="#fn:quicksort">5</a></sup> escolhe um elemento chamado <strong>pivô</strong> e <strong>particiona</strong> o trecho em <span class="arithmatex">\(O(n)\)</span>: todos os elementos menores ou iguais ao pivô vão para a esquerda dele, e os maiores vão para a direita. Ao final da partição, o pivô já está na sua <strong>posição definitiva</strong>, e basta ordenar recursivamente as duas metades, que são independentes:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Quicksort com partição usando o último elemento como pivô</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a>FUNÇÃO quicksort(v, lo, hi)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a>    SE lo &gt;= hi ENTÃO RETORNE FIM_SE
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a>    pivo ← v[hi]
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a>    i ← lo
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a>    PARA j DE lo ATÉ hi - 1 FAÇA
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a>        SE v[j] &lt;= pivo ENTÃO
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7"></a>            troque v[i] e v[j]
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8"></a>            i ← i + 1
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9"></a>        FIM_SE
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10"></a>    FIM_PARA
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11"></a>    troque v[i] e v[hi]           // coloca o pivô na posição final i
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12"></a>    quicksort(v, lo, i - 1)
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13"></a>    quicksort(v, i + 1, hi)
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14"></a>FIM_FUNÇÃO
+</span></code></pre></div></td></tr></table></div>
+<p>Sobre <code>[5, 2, 8, 1, 9, 3]</code>:</p>
+<ul>
+<li><strong>Particiona <code>0..5</code> com pivô <span class="arithmatex">\(3\)</span></strong>: menores que <span class="arithmatex">\(3\)</span> (<span class="arithmatex">\(2\)</span> e <span class="arithmatex">\(1\)</span>) ficam à esquerda, maiores (<span class="arithmatex">\(5\)</span>, <span class="arithmatex">\(9\)</span> e <span class="arithmatex">\(8\)</span>) à direita, e o <span class="arithmatex">\(3\)</span> pousa na posição 2 <span class="arithmatex">\(\to\)</span> <code>[2, 1,</code> <strong><code>3</code></strong> <code>, 5, 9, 8]</code>;</li>
+<li><strong>Particiona a esquerda <code>0..1</code> com pivô <span class="arithmatex">\(1\)</span></strong>: o <span class="arithmatex">\(1\)</span> vai para a posição 0 <span class="arithmatex">\(\to\)</span> <code>[</code> <strong><code>1, 2, 3</code></strong> <code>, 5, 9, 8]</code>;</li>
+<li><strong>Particiona a direita <code>3..5</code> com pivô <span class="arithmatex">\(8\)</span></strong>: o <span class="arithmatex">\(5\)</span> fica à esquerda do <span class="arithmatex">\(8\)</span> e o <span class="arithmatex">\(9\)</span> à direita <span class="arithmatex">\(\to\)</span> <code>[</code> <strong><code>1, 2, 3, 5, 8, 9</code></strong> <code>]</code>.</li>
+</ul>
+<p>Quando o pivô divide o trecho em partes equilibradas, a árvore de chamadas tem altura <span class="arithmatex">\(O(\log n)\)</span> e cada nível faz <span class="arithmatex">\(O(n)\)</span> comparações -- no total, <strong><span class="arithmatex">\(O(n \log n)\)</span> em média</strong>, com constantes muito pequenas e excelente uso do <em>cache</em> de memória. O ponto fraco é o <strong>pior caso</strong>: se o pivô cair sempre no menor ou no maior elemento do trecho, um dos lados fica vazio e o custo degenera para <span class="arithmatex">\(O(n^2)\)</span>.</p>
+<h2 id="funcoes-de-comparacao-e-estabilidade">Funções de comparação e estabilidade<a class="headerlink" href="#funcoes-de-comparacao-e-estabilidade" title="Permanent link">&para;</a></h2>
+<p>As funções de ordenação da biblioteca padrão funcionam para qualquer tipo de dado porque recebem o <strong>critério de comparação</strong> separado do algoritmo. Há três convenções usuais:</p>
+<ul>
+<li><strong>Três valores</strong> (<code>qsort</code>, em C): a função recebe <code>a</code> e <code>b</code> e devolve um número <strong>negativo</strong> se <code>a</code> deve vir antes de <code>b</code>, <strong>zero</strong> se são equivalentes e <strong>positivo</strong> se <code>a</code> deve vir depois;</li>
+<li><strong>"Vir antes" booleano</strong> (<code>std::sort</code>, em C++): a função devolve <code>true</code> se <code>a</code> deve vir <strong>estritamente antes</strong> de <code>b</code> (e <code>false</code> quando são equivalentes);</li>
+<li><strong>Chave de ordenação</strong> (<code>key</code>, em Python): a função transforma cada elemento em uma chave (como uma tupla <code>(-nota, nome)</code>), e os elementos são comparados pelas suas chaves.</li>
+</ul>
+<p>Para ordenar por vários critérios -- por exemplo, maior nota primeiro e, em caso de empate, ordem alfabética do nome --, compara-se o primeiro campo e, somente quando ele empata, desempata-se pelo segundo.</p>
+<p>Uma ordenação é <strong>estável</strong> quando elementos equivalentes segundo o critério mantêm a ordem relativa em que apareceram na entrada. Com uma ordenação estável, uma lista já em ordem alfabética pode ser ordenada pela nota e continuará em ordem alfabética dentro de cada faixa de nota:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Algoritmo</th>
+<th style="text-align: center;">Tempo médio</th>
+<th style="text-align: center;">Pior caso</th>
+<th style="text-align: center;">Memória extra</th>
+<th style="text-align: center;">Estável?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Selection sort</em></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n^2)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n^2)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(1)\)</span></td>
+<td style="text-align: center;">Não (na forma usual com trocas)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Insertion sort</em></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n^2)\)</span> (<span class="arithmatex">\(O(n)\)</span> quase ordenado)</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n^2)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(1)\)</span></td>
+<td style="text-align: center;">Sim</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Bubble sort</em></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n^2)\)</span> (<span class="arithmatex">\(O(n)\)</span> já ordenado)</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n^2)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(1)\)</span></td>
+<td style="text-align: center;">Sim</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Shellsort</em></td>
+<td style="text-align: center;">depende da sequência de saltos</td>
+<td style="text-align: center;">depende dos saltos</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(1)\)</span></td>
+<td style="text-align: center;">Não</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Heapsort</em></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n \log n)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n \log n)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(1)\)</span></td>
+<td style="text-align: center;">Não</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Quicksort</em></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n \log n)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n^2)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(\log n)\)</span> (pilha)</td>
+<td style="text-align: center;">Não</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../merge_sort/"><em>Merge sort</em></a></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n \log n)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n \log n)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(n)\)</span></td>
+<td style="text-align: center;">Sim</td>
+</tr>
+</tbody>
+</table>
+<h2 id="o-que-cada-linguagem-usa-por-baixo">O que cada linguagem usa por baixo<a class="headerlink" href="#o-que-cada-linguagem-usa-por-baixo" title="Permanent link">&para;</a></h2>
+<p>Nenhuma biblioteca padrão moderna usa um único algoritmo puro: todas combinam as forças dos algoritmos acima em <strong>algoritmos híbridos</strong> que garantem <span class="arithmatex">\(O(n \log n)\)</span> no pior caso e aproveitam o <em>insertion sort</em> nos trechos pequenos.</p>
+<ul>
+<li><strong>C++ (<code>std::sort</code>)</strong> usa o <strong><em>introsort</em></strong> (<em>introspective sort</em>)<sup id="fnref:musser1997"><a class="footnote-ref" href="#fn:musser1997">6</a></sup>: começa com <strong>quicksort</strong> (rápido na prática), monitora a profundidade da recursão e, se ela passar de <span class="arithmatex">\(2 \lfloor \log_2 n \rfloor\)</span> -- sinal de pivôs ruins --, troca automaticamente para <strong>heapsort</strong>, garantindo <span class="arithmatex">\(O(n \log n)\)</span> no pior caso; quando o subtrecho fica pequeno (tipicamente <span class="arithmatex">\(\leq 16\)</span> elementos), finaliza com <strong>insertion sort</strong>. Não é estável. Já <code>std::stable_sort</code> usa uma variante de <strong>merge sort</strong> combinada com <em>insertion sort</em> nos blocos pequenos;</li>
+<li><strong>Python (<code>list.sort</code> e <code>sorted</code>)</strong> usa o <strong><em>Timsort</em></strong><sup id="fnref:timsort"><a class="footnote-ref" href="#fn:timsort">7</a></sup> (Tim Peters, 2002) -- e, desde o Python 3.11, a sua evolução <strong><em>Powersort</em></strong><sup id="fnref:powersort"><a class="footnote-ref" href="#fn:powersort">8</a></sup> (Munro e Wild, 2018): percorre a sequência identificando trechos que já estão crescentes ou decrescentes (<em>runs</em>), estende os trechos curtos com <strong>insertion sort</strong> binário e depois os intercala com a operação de junção do <strong>merge sort</strong>. É estável, custa <span class="arithmatex">\(O(n \log n)\)</span> no pior caso e chega a <span class="arithmatex">\(O(n)\)</span> em entradas que já têm trechos ordenados;</li>
+<li><strong>C (<code>qsort</code>)</strong>: o padrão da linguagem não impõe um algoritmo nem garante estabilidade. Na biblioteca GNU (<code>glibc</code>, usada no Linux), <code>qsort</code> historicamente usava <strong>merge sort</strong> (com memória auxiliar) e caía para <strong>quicksort</strong> com <em>insertion sort</em> final se faltasse memória; versões recentes usam <em>heapsort</em>/<em>introsort</em> diretamente no lugar. Em outras bibliotecas C, é comum um <em>quicksort</em> híbrido com <em>insertion sort</em>.</li>
+</ul>
+<p>O ingrediente que falta apresentar em detalhe -- intercalar duas metades já ordenadas em <span class="arithmatex">\(O(n)\)</span>, base do <code>std::stable_sort</code>, do <em>Timsort</em> e da garantia de estabilidade em <span class="arithmatex">\(O(n \log n)\)</span> -- é o algoritmo de <a href="../merge_sort/">ordenação em <span class="arithmatex">\(O(N \log N)\)</span> com <em>merge sort</em></a><sup id="fnref:mergesort"><a class="footnote-ref" href="#fn:mergesort">9</a></sup>, tratado em um tópico próprio da ementa. Quando os valores são inteiros em um intervalo pequeno, é possível ordenar sem comparar elementos, em tempo linear, com a <a href="../counting_sort/">ordenação por contagem</a>.</p>
+<h2 id="exercicios">Exercícios<a class="headerlink" href="#exercicios" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Quantas comparações e quantas trocas cada um dos três algoritmos básicos (<em>selection</em>, <em>insertion</em> e <em>bubble</em>) faz sobre uma sequência de <span class="arithmatex">\(n\)</span> elementos que <strong>já está ordenada</strong>? E sobre uma em ordem <strong>estritamente decrescente</strong>?</li>
+<li>Dê um exemplo com 3 elementos (dois deles com a mesma chave e identificadores diferentes, como <code>(2, 'A'), (2, 'B'), (1, 'C')</code>) em que o <em>selection sort</em> troca a ordem relativa dos dois elementos equivalentes, mostrando por que ele não é estável.</li>
+<li>Por que o <em>introsort</em> combina <em>quicksort</em>, <em>heapsort</em> e <em>insertion sort</em>, em vez de usar apenas um dos três do começo ao fim?</li>
+<li>Você precisa ordenar uma lista de alunos por <strong>nota decrescente</strong> e, em caso de empate, por <strong>nome em ordem alfabética</strong>. Escreva a lógica da comparação nas três convenções: três valores (negativo/zero/positivo), booleano "vem antes" e tupla-chave.</li>
+</ol>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:friend1956">
+<p>Os três métodos elementares (<em>sorting by inserting</em>, <em>sorting by exchanging</em> e <em>sorting by selecting</em>), além da ordenação por intercalação (<em>sorting by merging</em>), já aparecem sistematizados e analisados em: FRIEND, Edward H. Sorting on Electronic Computer Systems. <strong>J. ACM</strong>, ACM Press, v. 3, n. 3, p. 134–168, 1956. ISSN 0004-5411. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/320831.320833">http://doi.acm.org/10.1145/320831.320833</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:friend1956" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bubble">
+<p>Para a história e a origem do <em>bubble sort</em> (conhecido nos anos 1950 como <em>sorting by exchange</em>), veja: ASTRACHAN, Owen. Bubble sort: an archaeological algorithmic analysis. In: <strong>Proceedings of the 34th SIGCSE Technical Symposium on Computer Science Education (SIGCSE '03)</strong>, ACM Press, p. 1–5, 2003. ISBN 1-58113-648-X. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/611892.611918">http://doi.acm.org/10.1145/611892.611918</a>&gt;. Uma variante próxima publicada na série de algoritmos da CACM -- o <em>shuttle sort</em>, que percorre trocando vizinhos e recua trocando para a esquerda até encaixar o elemento menor (uma ordenação por inserção feita por trocas adjacentes) -- está em: SHAW, C. J.; TRIMBLE, T. N. Algorithm 175: shuttle sort. <strong>Commun. ACM</strong>, ACM Press, v. 6, n. 6, p. 312–313, 1963. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/366604.368655">http://doi.acm.org/10.1145/366604.368655</a>&gt;; e sua certificação em: SCHUBERT, George R. Certification of algorithm 175: shuttlesort. <strong>Commun. ACM</strong>, ACM Press, v. 6, n. 10, p. 619, 1963. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/367651.367686">http://doi.acm.org/10.1145/367651.367686</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:bubble" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shell1959">
+<p>SHELL, D. L. A high-speed sorting procedure. <strong>Commun. ACM</strong>, ACM Press, v. 2, n. 7, p. 30–32, 1959. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/368370.368387">http://doi.acm.org/10.1145/368370.368387</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:shell1959" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:heapsort">
+<p>WILLIAMS, J. W. J. Algorithm 232: Heapsort. <strong>Commun. ACM</strong>, ACM Press, v. 7, n. 6, p. 347–349, 1964. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/512274.512284">http://doi.acm.org/10.1145/512274.512284</a>&gt;. A versão <em>in-place</em> que constrói o <em>heap</em> em <span class="arithmatex">\(O(n)\)</span> fazendo os elementos descerem aparece poucos meses depois em: FLOYD, Robert W. Algorithm 245: Treesort 3. <strong>Commun. ACM</strong>, ACM Press, v. 7, n. 12, p. 701, 1964. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/355588.365103">http://doi.acm.org/10.1145/355588.365103</a>&gt;. Para variantes modernas (<em>weak-heapsort</em>) que reduzem o número de comparações de <em>heapsort</em> e <em>quicksort</em>, veja: EDELKAMP, Stefan; STIEGELER, Patrick. Implementing HEAPSORT with <span class="arithmatex">\((n \log n - 0.9n)\)</span> and QUICKSORT with <span class="arithmatex">\((n \log n + 0.2n)\)</span> comparisons. <strong>ACM J. Exp. Algorithmics</strong>, ACM Press, v. 7, p. 5, 2002. ISSN 1084-6654. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/944618.944623">http://doi.acm.org/10.1145/944618.944623</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:heapsort" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:quicksort">
+<p>A sub-rotina de partição e o procedimento recursivo foram publicados juntos em: HOARE, C. A. R. Algorithm 63: partition. <strong>Commun. ACM</strong>, ACM Press, v. 4, n. 7, p. 321, 1961. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/366622.366642">http://doi.acm.org/10.1145/366622.366642</a>&gt;; e HOARE, C. A. R. Algorithm 64: Quicksort. <strong>Commun. ACM</strong>, ACM Press, v. 4, n. 7, p. 321, 1961. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/366622.366644">http://doi.acm.org/10.1145/366622.366644</a>&gt;. A análise completa do algoritmo e os seus refinamentos estão em: HOARE, C. A. R. Quicksort. <strong>The Computer Journal</strong>, Oxford University Press, v. 5, n. 1, p. 10–16, 1962. ISSN 0010-4620. Disponível em: &lt;<a href="https://doi.org/10.1093/comjnl/5.1.10">https://doi.org/10.1093/comjnl/5.1.10</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:quicksort" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:musser1997">
+<p>MUSSER, David R. Introspective Sorting and Selection Algorithms. <strong>Software: Practice and Experience</strong>, John Wiley &amp; Sons, v. 27, n. 8, p. 983–993, 1997. ISSN 0038-0644. Disponível em: &lt;<a href="https://doi.org/10.1002/(SICI)1097-024X(199708)27:8&lt;983::AID-SPE117&gt;3.0.CO;2-%23">https://doi.org/10.1002/(SICI)1097-024X(199708)27:8&lt;983::AID-SPE117&gt;3.0.CO;2-%23</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:musser1997" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:timsort">
+<p>O <em>Timsort</em> foi anunciado por Tim Peters (1952–2026; homenagem póstuma da comunidade Python em: &lt;<a href="https://discuss.python.org/t/in-memoriam-tim-peters-1952-2026/110028">https://discuss.python.org/t/in-memoriam-tim-peters-1952-2026/110028</a>&gt;) na lista <code>python-dev</code> em: PETERS, Tim. <strong>[Python-Dev] sorting</strong>. 20 jul. 2002. Disponível em: &lt;<a href="https://mail.python.org/pipermail/python-dev/2002-July/026837.html">https://mail.python.org/pipermail/python-dev/2002-July/026837.html</a>&gt;, e documentado pelo próprio autor no código-fonte do CPython em: PETERS, Tim. <strong>listsort.txt</strong> -- Description of CPython's List Sort. Disponível em: &lt;<a href="https://github.com/python/cpython/blob/main/Objects/listsort.txt">https://github.com/python/cpython/blob/main/Objects/listsort.txt</a>&gt;. A prova formal da complexidade de pior caso <span class="arithmatex">\(O(n \log n)\)</span> do <em>Timsort</em> foi publicada em: AUGER, Nicolas; NICAUD, Cyril; PIVOTEAU, Carine. Merge Strategies: from Merge Sort to Timsort. In: <strong>26th Annual European Symposium on Algorithms (ESA 2018)</strong>, LIPIcs, v. 112, Schloss Dagstuhl, p. 4:1–4:13, 2018. Disponível em: &lt;<a href="https://doi.org/10.4230/LIPIcs.ESA.2018.4">https://doi.org/10.4230/LIPIcs.ESA.2018.4</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:timsort" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:powersort">
+<p>O <em>Powersort</em> substitui a heurística de pilha do <em>Timsort</em> por uma política de intercalação quase ótima baseada na profundidade de cada fronteira entre <em>runs</em> em uma árvore binária virtual balanceada (visão geral, animações interativas e lista de publicações em: &lt;<a href="https://powersort.github.io/#publications">https://powersort.github.io/#publications</a>&gt;): MUNRO, J. Ian; WILD, Sebastian. Nearly-Optimal Mergesorts: Fast, Practical Sorting Methods That Optimally Adapt to Existing Runs. In: <strong>26th Annual European Symposium on Algorithms (ESA 2018)</strong>, LIPIcs, v. 112, Schloss Dagstuhl, p. 63:1–63:16, 2018. Disponível em: &lt;<a href="https://doi.org/10.4230/LIPIcs.ESA.2018.63">https://doi.org/10.4230/LIPIcs.ESA.2018.63</a>&gt; (página dos autores em: &lt;<a href="https://www.wild-inter.net/publications/munro-wild-2018">https://www.wild-inter.net/publications/munro-wild-2018</a>&gt;).&#160;<a class="footnote-backref" href="#fnref:powersort" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:mergesort">
+<p>A ordenação por intercalação (<em>merging</em>), concebida por John von Neumann em 1945 e publicada em relatório técnico do Institute for Advanced Study em: GOLDSTINE, Herman H.; VON NEUMANN, John. <strong>Planning and Coding of Problems for an Electronic Computing Instrument</strong>: Part II, Volume 2. Princeton: Institute for Advanced Study, abr. 1948. Disponível em: &lt;<a href="https://albert.ias.edu/entities/publication/2bb9e76d-0ed0-4d19-bd12-29c64d339911">https://albert.ias.edu/entities/publication/2bb9e76d-0ed0-4d19-bd12-29c64d339911</a>&gt; (cópia em PDF em: &lt;<a href="http://bitsavers.informatik.uni-stuttgart.de/pdf/ias/Planning_and_Coding_of_Problems_for_an_Electronic_Computing_Instrument_Part_II_Volume_II_Apr48.pdf">http://bitsavers.informatik.uni-stuttgart.de/pdf/ias/Planning_and_Coding_of_Problems_for_an_Electronic_Computing_Instrument_Part_II_Volume_II_Apr48.pdf</a>&gt;), tem sua história e análise detalhadas em: KNUTH, Donald E. <strong>The Art of Computer Programming, Volume 3: Sorting and Searching</strong>. 2. ed. Reading: Addison-Wesley, 1998. Seção 5.2.4 (Sorting by Merging), p. 158–168. ISBN 0-201-89685-0. Discussões históricas sobre técnicas de intercalação aparecem também em Friend (1956), em JONES, R. W. Correspondence. <strong>The Computer Journal</strong>, Oxford University Press, v. 2, n. 2, p. 95–96, 1959. ISSN 0010-4620. Disponível em: &lt;<a href="https://doi.org/10.1093/comjnl/2.2.95">https://doi.org/10.1093/comjnl/2.2.95</a>&gt;; e em FERGUSON, David E. More on merging. <strong>Commun. ACM</strong>, ACM Press, v. 7, n. 5, p. 297, 1964. ISSN 0001-0782. Disponível em: &lt;<a href="http://doi.acm.org/10.1145/364099.364323">http://doi.acm.org/10.1145/364099.364323</a>&gt;.&#160;<a class="footnote-backref" href="#fnref:mergesort" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Última atualização">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="24 de novembro de 2026 19:19:12 -03">24 de novembro de 2026 19:19:12</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Criado em">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="23 de novembro de 2026 19:56:00 -03">23 de novembro de 2026 19:56:00</span>
+  </span>
+
+    
+    
+      
+  
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Contribuidores">
+      
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+      
+    </span>
+    <nav>
+      Daniel Correa Lobato
+    </nav>
+  </span>
+
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../merge_sort/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Merge sort">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Merge sort
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../matematica/crivo/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Crivo de Eratóstenes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Crivo de Eratóstenes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://dclobato.github.io/programacao">Notas de aula de programação em C, C++ e Python</a> por <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="http://lattes.cnpq.br/2389356405672150">Daniel Corrêa Lobato</a> está licenciado sob <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt=""></a></p>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/TINF-IFSP-RioPreto" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.top", "navigation.footer", "header.autohide", "content.code.copy", "navigation.tracking", "navigation.indexes", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../../js/katex.js"></script>
+      
+        <script src="../../../../js/timeago.min.js"></script>
+      
+        <script src="../../../../js/timeago_mkdocs_material.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

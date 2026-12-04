@@ -1,0 +1,6326 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Daniel Corrêa Lobato <daniel.lobato@ifsp.edu.br>">
+      
+      
+        <link rel="canonical" href="https://sites.lobato.org/programacao/algoritmos/representacao_numerica/">
+      
+      
+        <link rel="prev" href="../conversao_bases/">
+      
+      
+        <link rel="next" href="../fluxograma/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Representação de dados numéricos - Programação de computadores</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Lato";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/mermaid.css">
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-R7W0FB8ZZ7"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-R7W0FB8ZZ7",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-R7W0FB8ZZ7",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#representacao-de-dados-numericos" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Programação de computadores" class="md-header__button md-logo" aria-label="Programação de computadores" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programação de computadores
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Representação de dados numéricos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="orange"  aria-label="Ativar modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ativar modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Ativar modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Ativar modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Programação de computadores" class="md-nav__button md-logo" aria-label="Programação de computadores" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Programação de computadores
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apresentação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../porqueaprenderaprogramar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Por que aprender a programar?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../limites_da_ia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O papel (e os limites) dos assistentes de IA na aprendizagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tiposdeprocessamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de processamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variaveis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variáveis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dados_operacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dados e operações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conversao_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representação e conversão entre bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representação de dados numéricos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representação de dados numéricos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#inteiros-nao-negativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inteiros não negativos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inteiros-negativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inteiros negativos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inteiros negativos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bit-de-sinal-sinal-e-magnitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bit de sinal: sinal e magnitude
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complemento-para-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complemento para 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complemento-para-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complemento para 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uma-mesma-sequencia-interpretacoes-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uma mesma sequência, interpretações diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fracoes-em-binario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frações em binário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numeros-reais-e-ponto-flutuante-ieee-754" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Números reais e ponto flutuante IEEE 754
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Números reais e ponto flutuante IEEE 754">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sinal-expoente-e-fracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sinal, expoente e fração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-guardando-10875-em-binary32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo: guardando 10,875 em binary32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zeros-subnormais-infinitos-e-nan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zeros, subnormais, infinitos e NaN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-que-nem-todo-numero-e-armazenado-exatamente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que nem todo número é armazenado exatamente?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparacao-por-igualdade-e-por-proximidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação por igualdade e por proximidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arredondamento-exato-com-aritmetica-inteira" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arredondamento exato com aritmética inteira
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arredondamento exato com aritmética inteira">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escalas-de-calculo-e-de-exibicao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escalas de cálculo e de exibição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decidindo-o-arredondamento-com-quociente-e-resto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decidindo o arredondamento com quociente e resto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatacao-sem-voltar-ao-ponto-flutuante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatação sem voltar ao ponto flutuante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementacoes-e-limites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementações e limites
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fluxograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxogramas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testedemesa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teste de mesa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../programas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do algoritmo ao programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../complexidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complexidade de algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../desafios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desafios de lógica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../c/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A linguagem C
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A linguagem C
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/criacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criando um programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/expressoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões e sentenças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/tiposdedados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/memoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ponteiros e memória
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadeias de caracteres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/entrada_saida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrada e saída
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/fluxo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle de fluxo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/funcoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/estruturas_dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../c/biblioteca_c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Biblioteca de códigos em C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A linguagem C++
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A linguagem C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/versoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++20 e C++23
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/criacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criando um programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/expressoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões e sentenças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/tiposdedados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/memoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ponteiros, referências e memória
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadeias de caracteres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/entrada_saida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrada e saída
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/fluxo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle de fluxo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/funcoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/oo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientação a objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp/stl/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A biblioteca padrão (STL)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A biblioteca padrão (STL)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/stl/sequenciais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contêineres sequenciais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/stl/adaptadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilhas, filas e filas de prioridade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/stl/associativos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conjuntos e mapas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/stl/utilitarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pares, tuplas e tipos utilitários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/stl/algoritmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iteradores e algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/expressoes_regulares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões regulares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp/biblioteca_cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Biblioteca de códigos em C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../python/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A linguagem Python
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A linguagem Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/criacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criando um programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/expressoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões e sentenças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/oo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientação a objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/tiposdedados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/ducktyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Duck typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/entrada_saida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrada e saída
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipulação de JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/fluxo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle de fluxo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/funcoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funções
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/memoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gerenciamento de memória
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/expressoes_regulares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressões regulares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/biblioteca_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Biblioteca de códigos em Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../exercicios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercícios selecionados
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercícios selecionados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercicios/operacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operações aritméticas e de atribuição
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercicios/tipos_de_dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercicios/selecao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de seleção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercicios/repeticao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de repetição e arranjos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercicios/competicao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questões de competição
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../obi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ementa da OBI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ementa da OBI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de computação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentos de computação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_2_1" id="__nav_10_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informática básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Informática básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/computacao/informatica/arquivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administração básica de arquivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/computacao/informatica/estrutura_computador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estrutura básica de um computador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/computacao/informatica/sistema_operacional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso básico de um sistema operacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3" id="__nav_10_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos e estruturas de dados
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos e estruturas de dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_1" id="__nav_10_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estratégias de algoritmos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estratégias de algoritmos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estrategias/backtracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backtracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estrategias/divisao_conquista/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divisão e conquista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estrategias/forca_bruta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Força bruta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estrategias/gulosos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos gulosos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estrategias/iteracao_repeticao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iteração e repetição
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estrategias/programacao_dinamica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_2" id="__nav_10_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estruturas de dados
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estruturas de dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/conjunto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conjunto (set)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/dicionario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dicionário (map)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/fenwick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árvore de índices binários (Fenwick tree)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/fila_prioridades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fila de prioridades (heap binário)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/histograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histograma (vetor de frequências)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/pilha_fila/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilha e fila
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/representacao_grafos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representações de grafos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/segment_tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árvore de segmentos (segment tree)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/somas_parciais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Somas parciais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/sparse_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tabela esparsa (sparse table)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/estruturas/union_find/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conjuntos disjuntos (Union-Find)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_3" id="__nav_10_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de ordenação e busca
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de ordenação e busca
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/ordenacao_busca/busca_binaria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Busca binária
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/ordenacao_busca/counting_sort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenação por contagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/ordenacao_busca/dois_ponteiros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dois ponteiros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/ordenacao_busca/meet_in_the_middle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meet-in-the-middle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/ordenacao_busca/merge_sort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge sort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/ordenacao_busca/ordenacao_biblioteca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenação com a biblioteca padrão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_4" id="__nav_10_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de matemática
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de matemática
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/matematica/crivo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crivo de Eratóstenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/matematica/divisao_tentativas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divisão por tentativas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/matematica/euclides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmo de Euclides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/matematica/exponenciacao_rapida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exponenciação rápida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/matematica/fatoracao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fatoração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_5" id="__nav_10_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de programação dinâmica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de programação dinâmica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/bitmask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica com máscara de bits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/contagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contagem com programação dinâmica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/dag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em DAGs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/intervalos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em intervalos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/jogos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em jogos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/lis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maior subsequência crescente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/mochila/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema da mochila
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/pd/prefixos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica em prefixos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_6" id="__nav_10_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos em grafos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos em grafos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/arvore_dfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicações da árvore de DFS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/arvore_geradora_minima/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árvore geradora mínima
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/bellman_ford_floyd_warshall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bellman-Ford e Floyd-Warshall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/bfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Busca em largura (BFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/componentes_fortemente_conexas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Componentes fortemente conexas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/dfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Busca em profundidade (DFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/dijkstra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmo de Dijkstra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/grafos/ordenacao_topologica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenação topológica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_7" id="__nav_10_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos em árvores
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos em árvores
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/arvores/aumentacao_subarvores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aumentação de subárvores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/arvores/binary_lifting_lca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binary lifting e LCA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/arvores/diametro_centro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diâmetro e centro de árvore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/arvores/grafos_funcionais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grafos funcionais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/arvores/percursos_euler_tour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percursos e linearização de árvore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/arvores/rerooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programação dinâmica com troca de raiz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/arvores/small_to_large/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small-to-large
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_3_8" id="__nav_10_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos de geometria
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algoritmos de geometria
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/area_poligono/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Área de polígono
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/compressao_coordenadas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compressão de coordenadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/fecho_convexo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fecho convexo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/intersecao_retas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interseção de duas retas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/ponto_em_poligono/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ponto em polígono
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/produtos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produto escalar e vetorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/representacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vetores, retas e segmentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obi/algoritmos/geometria/varredura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Técnicas de varredura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../boas_praticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boas práticas de programação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#inteiros-nao-negativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inteiros não negativos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inteiros-negativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inteiros negativos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inteiros negativos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bit-de-sinal-sinal-e-magnitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bit de sinal: sinal e magnitude
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complemento-para-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complemento para 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complemento-para-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complemento para 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uma-mesma-sequencia-interpretacoes-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uma mesma sequência, interpretações diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fracoes-em-binario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frações em binário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numeros-reais-e-ponto-flutuante-ieee-754" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Números reais e ponto flutuante IEEE 754
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Números reais e ponto flutuante IEEE 754">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sinal-expoente-e-fracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sinal, expoente e fração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-guardando-10875-em-binary32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo: guardando 10,875 em binary32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zeros-subnormais-infinitos-e-nan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zeros, subnormais, infinitos e NaN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-que-nem-todo-numero-e-armazenado-exatamente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que nem todo número é armazenado exatamente?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparacao-por-igualdade-e-por-proximidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação por igualdade e por proximidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arredondamento-exato-com-aritmetica-inteira" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arredondamento exato com aritmética inteira
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arredondamento exato com aritmética inteira">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escalas-de-calculo-e-de-exibicao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escalas de cálculo e de exibição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decidindo-o-arredondamento-com-quociente-e-resto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decidindo o arredondamento com quociente e resto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatacao-sem-voltar-ao-ponto-flutuante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatação sem voltar ao ponto flutuante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementacoes-e-limites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementações e limites
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+
+
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="representacao-de-dados-numericos">Representação de dados numéricos<a class="headerlink" href="#representacao-de-dados-numericos" title="Permanent link">&para;</a></h1>
+<p>Um número e sua representação são coisas diferentes. O inteiro dezenove pode
+ser escrito como <span class="arithmatex">\(19_{(10)}\)</span> ou <span class="arithmatex">\(10011_{(2)}\)</span>. Para guardá-lo em um computador,
+também precisamos decidir quantos bits usar e como interpretá-los. Essas
+escolhas determinam quais valores cabem e quais operações podem ser exatas.</p>
+<p>Vamos partir dos inteiros não negativos, acrescentar os negativos e, depois,
+estudar números com parte fracionária. Essa sequência ajuda a entender tanto
+os limites dos tipos numéricos quanto os cuidados com comparações e
+arredondamentos.</p>
+<h2 id="inteiros-nao-negativos">Inteiros não negativos<a class="headerlink" href="#inteiros-nao-negativos" title="Permanent link">&para;</a></h2>
+<p>Para representar um inteiro não negativo em binário, podemos usar as
+<a href="../conversao_bases/#conversao-de-decimal-para-outra-base">divisões sucessivas por 2</a>.
+Os restos, lidos na ordem inversa, fornecem os bits. Para 19, obtemos <code>10011</code>.
+Se escolhermos um campo de oito bits, completamos à esquerda com zeros:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Valor decimal</th>
+<th style="text-align: center;">Escrita binária</th>
+<th style="text-align: center;">Campo de oito bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: center;"><code>00000000</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: center;"><code>10011</code></td>
+<td style="text-align: center;"><code>00010011</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">255</td>
+<td style="text-align: center;"><code>11111111</code></td>
+<td style="text-align: center;"><code>11111111</code></td>
+</tr>
+</tbody>
+</table>
+<p>Com <span class="arithmatex">\(n\)</span> bits interpretados <strong>sem sinal</strong>, os pesos das posições são
+<span class="arithmatex">\(2^{n-1}, \ldots, 2^1, 2^0\)</span>. Podemos representar exatamente os inteiros de 0
+até <span class="arithmatex">\(2^n-1\)</span>. Em oito bits, 255 cabe, mas 256 exigiria uma nona posição.</p>
+<p>Esse intervalo é uma propriedade da representação escolhida. Um tipo com
+quantidade fixa de bits tem limites; um tipo que cresce para acomodar inteiros
+maiores precisa reservar mais memória. Os limites concretos são discutidos
+nos capítulos de tipos de <a href="../../c/tiposdedados/#tipos-principais">C</a>,
+<a href="../../cpp/tiposdedados/#tipos-principais">C++</a> e
+<a href="../../python/tiposdedados/#tipos-numericos">Python</a>.</p>
+<h2 id="inteiros-negativos">Inteiros negativos<a class="headerlink" href="#inteiros-negativos" title="Permanent link">&para;</a></h2>
+<p>Uma sequência de bits, sozinha, não informa se o número é positivo ou negativo.
+Precisamos de uma convenção. Para comparar três possibilidades, vamos fixar
+a largura em <strong>oito bits</strong> e acompanhar a representação de <span class="arithmatex">\(+10\)</span> e <span class="arithmatex">\(-10\)</span>.</p>
+<h3 id="bit-de-sinal-sinal-e-magnitude">Bit de sinal: sinal e magnitude<a class="headerlink" href="#bit-de-sinal-sinal-e-magnitude" title="Permanent link">&para;</a></h3>
+<p>Na representação de <strong>sinal e magnitude</strong>, o bit mais à esquerda indica o
+sinal: 0 para positivo e 1 para negativo. Os outros sete bits representam a
+magnitude, isto é, o valor sem o sinal:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Número</th>
+<th style="text-align: center;">Sinal</th>
+<th style="text-align: center;">Magnitude</th>
+<th style="text-align: center;">Representação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(+10\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><code>0001010</code></td>
+<td style="text-align: center;"><code>00001010</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(-10\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>0001010</code></td>
+<td style="text-align: center;"><code>10001010</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(+0\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><code>0000000</code></td>
+<td style="text-align: center;"><code>00000000</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(-0\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>0000000</code></td>
+<td style="text-align: center;"><code>10000000</code></td>
+</tr>
+</tbody>
+</table>
+<p>Com <span class="arithmatex">\(n\)</span> bits, o intervalo vai de <span class="arithmatex">\(-(2^{n-1}-1)\)</span> até <span class="arithmatex">\(2^{n-1}-1\)</span>: em oito
+bits, de -127 até 127. Há duas escritas para zero. Além disso, somar os campos
+como se fossem inteiros sem sinal não basta para realizar a soma dos valores:
+o sinal precisa ser levado em conta separadamente.</p>
+<h3 id="complemento-para-1">Complemento para 1<a class="headerlink" href="#complemento-para-1" title="Permanent link">&para;</a></h3>
+<p>No <strong>complemento para 1</strong>, ou C1, os positivos mantêm sua escrita binária com
+o primeiro bit igual a zero. Para representar o negativo correspondente,
+invertemos <strong>todos os bits do campo</strong>, incluindo o mais à esquerda:</p>
+<div class="language-text highlight"><span class="filename">Obtendo -10 em C1 com oito bits</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>+10: 00001010
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>-10: 11110101
+</span></code></pre></div>
+<p>Inverter significa trocar 0 por 1 e 1 por 0. Não se trata de inverter apenas
+os bits da magnitude, nem de manter o bit de sinal inalterado.</p>
+<p>O intervalo é o mesmo de sinal e magnitude, e ainda temos dois zeros:
+<code>00000000</code> para <span class="arithmatex">\(+0\)</span> e <code>11111111</code> para <span class="arithmatex">\(-0\)</span>. A soma em C1 também tem uma regra
+própria para o transporte que sai do campo: ele é somado de volta à posição
+menos significativa. Portanto, a aritmética depende da convenção usada.</p>
+<h3 id="complemento-para-2">Complemento para 2<a class="headerlink" href="#complemento-para-2" title="Permanent link">&para;</a></h3>
+<p>No <strong>complemento para 2</strong>, ou C2, obtemos a representação de um negativo
+invertendo os bits do positivo e somando 1, mantendo a largura escolhida:</p>
+<div class="language-text highlight"><span class="filename">Obtendo -10 em C2 com oito bits</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>+10:                  00001010
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Inversão dos bits:    11110101
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Soma de 1:           +00000001
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Resultado (-10):      11110110
+</span></code></pre></div>
+<p>Em C2, o bit mais à esquerda tem <strong>peso negativo</strong>. Em oito bits, os pesos são
+<span class="arithmatex">\(-128, 64, 32, 16, 8, 4, 2, 1\)</span>. Assim, podemos ler o resultado diretamente:</p>
+<div class="arithmatex">\[11110110_{(\mathrm{C2})} = -128 + 64 + 32 + 16 + 4 + 2 = -10.\]</div>
+<p>Outra forma de interpretar um campo com o primeiro bit igual a 1 é lê-lo como
+um inteiro sem sinal e subtrair <span class="arithmatex">\(2^n\)</span>. Nesse exemplo, <span class="arithmatex">\(246 - 256 = -10\)</span>.
+Isso é diferente de separar o primeiro bit e ler o restante como magnitude.</p>
+<p>O intervalo com <span class="arithmatex">\(n\)</span> bits é:</p>
+<div class="arithmatex">\[-2^{n-1} \leq N \leq 2^{n-1}-1.\]</div>
+<p>Em oito bits, podemos representar de -128 até 127. Existe um único zero,
+<code>00000000</code>; o padrão <code>10000000</code> representa -128. Há um valor negativo a mais,
+por isso o oposto de -128, que seria 128, não cabe nesse mesmo campo.</p>
+<h3 id="uma-mesma-sequencia-interpretacoes-diferentes">Uma mesma sequência, interpretações diferentes<a class="headerlink" href="#uma-mesma-sequencia-interpretacoes-diferentes" title="Permanent link">&para;</a></h3>
+<p>A comparação das convenções mostra por que precisamos conhecer o tipo e a
+largura antes de interpretar os bits:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Convenção com oito bits</th>
+<th style="text-align: center;">Representação de -10</th>
+<th style="text-align: left;">Intervalo</th>
+<th style="text-align: left;">Zero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sinal e magnitude</td>
+<td style="text-align: center;"><code>10001010</code></td>
+<td style="text-align: left;">-127 a 127</td>
+<td style="text-align: left;">Duas representações</td>
+</tr>
+<tr>
+<td style="text-align: left;">Complemento para 1</td>
+<td style="text-align: center;"><code>11110101</code></td>
+<td style="text-align: left;">-127 a 127</td>
+<td style="text-align: left;">Duas representações</td>
+</tr>
+<tr>
+<td style="text-align: left;">Complemento para 2</td>
+<td style="text-align: center;"><code>11110110</code></td>
+<td style="text-align: left;">-128 a 127</td>
+<td style="text-align: left;">Uma representação</td>
+</tr>
+</tbody>
+</table>
+<p>Por exemplo, <code>11110110</code> representa 246 sem sinal, -118 em sinal e magnitude,
+-9 em C1 e -10 em C2. Os bits não mudaram: mudou a regra de leitura.</p>
+<p>Uma vantagem de C2 é permitir usar a soma binária de largura fixa para somar
+valores positivos e negativos. Em quatro bits, <span class="arithmatex">\(5 + (-6)\)</span> fica:</p>
+<div class="language-text highlight"><span class="filename">Text Only</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>  0101    (+5)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>+ 1010    (-6)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>------
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  1111    (-1)
+</span></code></pre></div>
+<p>Isso não elimina os limites. Em quatro bits, <span class="arithmatex">\(5 + 6 = 11\)</span> está fora do
+intervalo de -8 a 7; o padrão <code>1011</code> seria lido como -5. Esse é um
+<strong>transbordamento</strong>, ou <em>overflow</em>. Descartar um transporte para fora do campo
+é parte da aritmética de bits, mas não garante que o resultado matemático caiba.</p>
+<p>As regras de uma linguagem continuam valendo: não podemos concluir que uma
+soma de inteiros com sinal sempre "dá a volta". Em C17, por exemplo, o
+transbordamento com sinal tem comportamento indefinido. Veja os cuidados em
+<a href="../../c/tiposdedados/#tipos-principais">C</a> e
+<a href="../../cpp/tiposdedados/#estouro-de-capacidade">C++</a>. O <code>int</code> de Python cresce
+conforme necessário, limitado pelos recursos disponíveis.</p>
+<h2 id="fracoes-em-binario">Frações em binário<a class="headerlink" href="#fracoes-em-binario" title="Permanent link">&para;</a></h2>
+<p>Na escrita decimal, as posições à direita da vírgula têm pesos <span class="arithmatex">\(10^{-1}\)</span>,
+<span class="arithmatex">\(10^{-2}\)</span> e assim por diante. Em binário, os pesos são <span class="arithmatex">\(2^{-1}=1/2\)</span>,
+<span class="arithmatex">\(2^{-2}=1/4\)</span>, <span class="arithmatex">\(2^{-3}=1/8\)</span>, e assim por diante. Por exemplo:</p>
+<div class="arithmatex">\[(0{,}111)_{(2)} = \frac{1}{2} + \frac{1}{4} + \frac{1}{8}
+= \frac{7}{8} = 0{,}875_{(10)}.\]</div>
+<p>Para converter uma parte fracionária decimal, multiplicamos por 2 e anotamos
+a parte inteira do resultado, que será 0 ou 1. Continuamos com a parte
+fracionária restante. Os bits aparecem na ordem em que são obtidos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Fração atual</th>
+<th style="text-align: right;">Multiplicação por 2</th>
+<th style="text-align: center;">Bit obtido</th>
+<th style="text-align: right;">Fração restante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0,875</td>
+<td style="text-align: right;">1,75</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0,75</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,75</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0,5</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Como a fração restante chegou a zero, a escrita termina. Combinando essa
+conversão com a da parte inteira, obtemos:</p>
+<div class="arithmatex">\[10{,}875_{(10)} = (1010{,}111)_{(2)}.\]</div>
+<h2 id="numeros-reais-e-ponto-flutuante-ieee-754">Números reais e ponto flutuante IEEE 754<a class="headerlink" href="#numeros-reais-e-ponto-flutuante-ieee-754" title="Permanent link">&para;</a></h2>
+<p>Um campo finito de bits permite apenas uma quantidade finita de valores.
+Portanto, um tipo chamado "real" em uma linguagem não representa todos os
+números reais da matemática. Precisamos escolher um conjunto de valores e
+uma regra para aproximar os demais.</p>
+<p>A ideia do <strong>ponto flutuante</strong> é semelhante à notação científica: separamos
+sinal, significando e expoente. Por exemplo, <span class="arithmatex">\(976000 = 9{,}76 \times 10^5\)</span>.
+Em binário, a base da potência é 2. Para um número normalizado não nulo,
+escrevemos o significando começando por 1:</p>
+<div class="arithmatex">\[(1010{,}111)_{(2)} = (1{,}010111)_{(2)} \times 2^3.\]</div>
+<p>A posição da vírgula varia de acordo com o expoente; daí a expressão "ponto
+flutuante". O padrão <strong>IEEE 754</strong> define formatos e regras para essa
+aritmética. Aqui vamos estudar os formatos binários <code>binary32</code> e <code>binary64</code>.</p>
+<h3 id="sinal-expoente-e-fracao">Sinal, expoente e fração<a class="headerlink" href="#sinal-expoente-e-fracao" title="Permanent link">&para;</a></h3>
+<p>Nos formatos binários estudados, guardamos o sinal, um expoente ajustado e os
+bits da fração do significando. Para números normais, o 1 inicial é implícito:
+ele não ocupa uma posição no campo da fração.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Formato</th>
+<th style="text-align: right;">Total de bits</th>
+<th style="text-align: right;">Sinal</th>
+<th style="text-align: right;">Expoente</th>
+<th style="text-align: right;">Fração armazenada</th>
+<th style="text-align: right;">Precisão do significando</th>
+<th style="text-align: right;">Desvio do expoente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>binary32</code> (simples)</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">24 bits</td>
+<td style="text-align: right;">127</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>binary64</code> (dupla)</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">53 bits</td>
+<td style="text-align: right;">1023</td>
+</tr>
+</tbody>
+</table>
+<p>Nos ambientes usuais deste material, <code>float</code> em C/C++ usa <code>binary32</code>, e
+<code>double</code> em C/C++ e <code>float</code> em Python usam <code>binary64</code>. As garantias concretas
+dependem da implementação. A precisão de 24 ou 53 bits equivale, aproximadamente,
+a 7 ou 16 algarismos decimais significativos; não significa essa quantidade
+de casas depois da vírgula. Os formatos são descritos pelo
+<a href="https://dlmf.nist.gov/3.1#i">NIST</a>.</p>
+<p>Para um número <strong>normal</strong>, se <span class="arithmatex">\(s\)</span> é o bit de sinal, <span class="arithmatex">\(E\)</span> é o expoente armazenado,
+<span class="arithmatex">\(F\)</span> é o inteiro formado pelos <span class="arithmatex">\(t\)</span> bits da fração e <span class="arithmatex">\(B\)</span> é o desvio, o valor é:</p>
+<div class="arithmatex">\[x = (-1)^s \left(1 + \frac{F}{2^t}\right) 2^{E-B}.\]</div>
+<p>O expoente é armazenado somando o desvio: em <code>binary32</code>, o expoente real 3
+vira <span class="arithmatex">\(3+127=130\)</span>. Esse campo não usa o complemento para 2 dos inteiros.</p>
+<h3 id="exemplo-guardando-10875-em-binary32">Exemplo: guardando 10,875 em binary32<a class="headerlink" href="#exemplo-guardando-10875-em-binary32" title="Permanent link">&para;</a></h3>
+<p>A forma normalizada é <span class="arithmatex">\((1{,}010111)_{(2)} \times 2^3\)</span>. Podemos distribuir os
+bits pelos campos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Conteúdo</th>
+<th style="text-align: left;">Interpretação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sinal</td>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;">Valor positivo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Expoente</td>
+<td style="text-align: left;"><code>10000010</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(130 - 127 = 3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fração</td>
+<td style="text-align: left;"><code>01011100000000000000000</code></td>
+<td style="text-align: left;">Bits depois do 1 implícito</td>
+</tr>
+</tbody>
+</table>
+<p>O campo da fração tem 23 bits: os seis bits <code>010111</code> são completados com zeros
+à direita. Esse número é representado <strong>exatamente</strong>, pois todos os seus bits
+significativos cabem no formato e o expoente está no intervalo permitido.</p>
+<h3 id="zeros-subnormais-infinitos-e-nan">Zeros, subnormais, infinitos e NaN<a class="headerlink" href="#zeros-subnormais-infinitos-e-nan" title="Permanent link">&para;</a></h3>
+<p>Alguns padrões de expoente são reservados. A fórmula com 1 implícito vale
+apenas para os números normais:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Expoente armazenado</th>
+<th style="text-align: left;">Fração</th>
+<th style="text-align: left;">Interpretação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Todos os bits 0</td>
+<td style="text-align: left;">Zero</td>
+<td style="text-align: left;"><span class="arithmatex">\(+0\)</span> ou <span class="arithmatex">\(-0\)</span>, conforme o sinal</td>
+</tr>
+<tr>
+<td style="text-align: left;">Todos os bits 0</td>
+<td style="text-align: left;">Não zero</td>
+<td style="text-align: left;">Número subnormal, com 0 inicial em vez do 1 implícito</td>
+</tr>
+<tr>
+<td style="text-align: left;">Entre os extremos reservados</td>
+<td style="text-align: left;">Qualquer</td>
+<td style="text-align: left;">Número normal</td>
+</tr>
+<tr>
+<td style="text-align: left;">Todos os bits 1</td>
+<td style="text-align: left;">Zero</td>
+<td style="text-align: left;"><span class="arithmatex">\(+\infty\)</span> ou <span class="arithmatex">\(-\infty\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Todos os bits 1</td>
+<td style="text-align: left;">Não zero</td>
+<td style="text-align: left;">NaN (<em>Not a Number</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>Os <strong>subnormais</strong> permitem representar valores menores em magnitude que o
+menor normal, com precisão relativa reduzida. Perto de zero, há valores
+subnormais antes de chegar ao zero; não há apenas uma passagem direta do
+menor normal para zero.</p>
+<p>NaN representa resultados numéricos inválidos nesse modelo, e uma comparação
+de igualdade com NaN é falsa, inclusive <code>NaN == NaN</code>. Os zeros com sinais
+diferentes comparam como iguais, embora seus padrões de bits sejam diferentes.
+Os valores especiais e suas codificações são detalhados no
+<a href="https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_math.html">guia de aritmética IEEE da Oracle</a>.
+O tratamento de operações inválidas também depende da linguagem: um programa
+pode receber um valor especial ou uma indicação de erro, conforme a operação
+e o ambiente.</p>
+<h2 id="por-que-nem-todo-numero-e-armazenado-exatamente">Por que nem todo número é armazenado exatamente?<a class="headerlink" href="#por-que-nem-todo-numero-e-armazenado-exatamente" title="Permanent link">&para;</a></h2>
+<p>Uma fração com escrita binária finita é uma soma de termos como <span class="arithmatex">\(1/2\)</span>, <span class="arithmatex">\(1/4\)</span>
+e <span class="arithmatex">\(1/8\)</span>. Colocando esses termos no mesmo denominador, obtemos uma fração cujo
+denominador é uma potência de 2. Por isso, uma fração irredutível só tem
+escrita binária finita quando seu denominador é uma potência de 2.</p>
+<p>Assim, <span class="arithmatex">\(0{,}5=1/2\)</span>, <span class="arithmatex">\(0{,}125=1/8\)</span> e <span class="arithmatex">\(0{,}875=7/8\)</span> têm escrita binária finita.
+Já <span class="arithmatex">\(0{,}1=1/10\)</span> tem um fator 5 no denominador, mesmo depois de simplificar a
+fração. Sua escrita binária não termina:</p>
+<div class="arithmatex">\[0{,}1_{(10)} = (0{,}00011001100110011\ldots)_{(2)}.\]</div>
+<p>Podemos acompanhar o início da conversão com contas exatas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Fração atual</th>
+<th style="text-align: right;">Multiplicação por 2</th>
+<th style="text-align: center;">Bit obtido</th>
+<th style="text-align: right;">Fração restante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0,1</td>
+<td style="text-align: right;">0,2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">0,2</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,2</td>
+<td style="text-align: right;">0,4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">0,4</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,4</td>
+<td style="text-align: right;">0,8</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">0,8</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,8</td>
+<td style="text-align: right;">1,6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0,6</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,6</td>
+<td style="text-align: right;">1,2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0,2</td>
+</tr>
+</tbody>
+</table>
+<p>A fração 0,2 reaparece, e o ciclo continua. É parecido com escrever <span class="arithmatex">\(1/3\)</span>
+em decimal: nenhuma quantidade finita de algarismos 3 representa exatamente
+<span class="arithmatex">\(0{,}333\ldots\)</span>.</p>
+<p>Com um significando finito, precisamos <strong>arredondar para um valor
+representável</strong>. Em <code>binary64</code>, no arredondamento ao mais próximo, o literal
+<code>0.1</code> corresponde à fração exata:</p>
+<div class="arithmatex">\[\frac{3602879701896397}{36028797018963968},\]</div>
+<p>um valor um pouco maior que <span class="arithmatex">\(1/10\)</span>. Mostrar apenas <code>0.1</code> na tela não significa
+que a fração armazenada seja exatamente <span class="arithmatex">\(1/10\)</span>: a impressão também escolhe
+uma representação. A
+<a href="https://docs.python.org/3/tutorial/floatingpoint.html#representation-error">explicação do Python sobre erros de representação</a>
+desenvolve esse exemplo.</p>
+<p>Ter escrita binária finita é necessário, mas ainda precisamos de espaço no
+formato. Em <code>binary64</code>, todos os inteiros de 0 até <span class="arithmatex">\(2^{53}\)</span> são exatos, mas
+<span class="arithmatex">\(2^{53}+1\)</span> não é representável. Os valores vizinhos nessa região estão
+separados por 2. Perto de 1, a separação para o próximo valor maior é
+<span class="arithmatex">\(2^{-52}\)</span>. Portanto, o espaçamento depende da magnitude.</p>
+<p>As operações também podem arredondar seus resultados, e sua ordem importa.
+Em aritmética <code>binary64</code> com arredondamento ao mais próximo:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Expressão</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\((10^{16} + (-10^{16})) + 1\)</span></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(10^{16} + ((-10^{16}) + 1)\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Na segunda linha, a soma com 1 é pequena demais para mudar o valor armazenado
+de <span class="arithmatex">\(-10^{16}\)</span>. A associatividade da soma matemática não é garantida na
+aritmética de ponto flutuante.</p>
+<h2 id="comparacao-por-igualdade-e-por-proximidade">Comparação por igualdade e por proximidade<a class="headerlink" href="#comparacao-por-igualdade-e-por-proximidade" title="Permanent link">&para;</a></h2>
+<p>O operador <code>==</code> verifica igualdade dos <strong>valores numéricos armazenados</strong>.
+Ele não verifica se duas contas deveriam ter o mesmo resultado na matemática.
+Por exemplo, em <code>binary64</code>, a soma <code>0.1 + 0.2</code> normalmente resulta em
+<code>0.30000000000000004</code>, enquanto o literal <code>0.3</code> corresponde a outro valor
+representável. Por isso, <code>0.1 + 0.2 == 0.3</code> é falso.</p>
+<p>Quando a pergunta do problema é "os resultados estão suficientemente
+próximos?", precisamos escolher uma <strong>tolerância</strong>. Para valores finitos,
+uma regra comum combina tolerância absoluta e relativa:</p>
+<div class="arithmatex">\[|a-b| \leq \max\left(\varepsilon_{\mathrm{abs}},
+\varepsilon_{\mathrm{rel}}\max(|a|,|b|)\right).\]</div>
+<p>A tolerância absoluta limita a diferença em unidades do problema e é útil
+perto de zero. A relativa acompanha a escala dos valores. Os parâmetros
+precisam refletir a precisão exigida, os dados e o erro esperado do cálculo;
+não existe um <code>1e-9</code> que sirva para todos os problemas. O espaçamento entre
+números perto de 1 também não é uma tolerância universal.</p>
+<p>Essa é a regra usada por
+<a href="https://docs.python.org/3/library/math.html#math.isclose"><code>math.isclose</code> em Python</a>.
+Infinitos e NaN exigem tratamento próprio; a fórmula acima foi apresentada
+para números finitos. Uma comparação por proximidade também pode não ser
+transitiva: <span class="arithmatex">\(a\)</span> pode estar próximo de <span class="arithmatex">\(b\)</span>, e <span class="arithmatex">\(b\)</span> de <span class="arithmatex">\(c\)</span>, sem que <span class="arithmatex">\(a\)</span> esteja
+próximo de <span class="arithmatex">\(c\)</span>. Isso exige cuidado ao definir ordenações e agrupamentos.</p>
+<p>Igualdade exata continua útil quando ela é o critério desejado, por exemplo
+para comparar valores representáveis atribuídos diretamente ou verificar
+um zero exato. O cuidado é escolher a comparação que corresponde à pergunta,
+considerando como os valores foram obtidos. Os exemplos nas linguagens estão
+em <a href="../../c/expressoes/#operadores-relacionais">C</a>,
+<a href="../../cpp/expressoes/#operadores-relacionais">C++</a> e
+<a href="../../python/expressoes/#operadores-relacionais">Python</a>.</p>
+<h2 id="arredondamento-exato-com-aritmetica-inteira">Arredondamento exato com aritmética inteira<a class="headerlink" href="#arredondamento-exato-com-aritmetica-inteira" title="Permanent link">&para;</a></h2>
+<p>Ao produzir uma resposta com uma quantidade fixa de casas decimais, precisamos
+separar duas decisões: <strong>como representar o valor durante o cálculo</strong> e
+<strong>qual regra usar para arredondar a saída</strong>. Elas podem causar diferenças por
+motivos distintos.</p>
+<p>A representação binária de 0,1 exige aproximação. Já <span class="arithmatex">\(0{,}78125=25/32\)</span> é
+exatamente representável em binário, mas, com quatro casas decimais, está
+exatamente entre 0,7812 e 0,7813. A política de arredondamento decide o empate:</p>
+<ul>
+<li><strong>Empate para cima</strong>, para valores não negativos (<em>round half up</em>): 0,7813.</li>
+<li><strong>Empate para o par</strong> (<em>round ties to even</em>): 0,7812, pois o último algarismo
+  mantido é par.</li>
+</ul>
+<p>IEEE 754 inclui o arredondamento ao mais próximo com empates para o par.
+Isso não significa que toda função de formatação ou arredondamento de toda
+linguagem siga sempre uma única política. A escolha precisa acompanhar a
+regra do problema.</p>
+<p>Se a entrada já fornece inteiros e o resultado é uma razão <span class="arithmatex">\(A/B\)</span>, podemos
+manter o cálculo exato usando quociente e resto. Vamos desenvolver uma regra
+para <strong>empates para cima com valores não negativos</strong>. Consideramos <span class="arithmatex">\(A\)</span> e <span class="arithmatex">\(B\)</span>
+inteiros, <span class="arithmatex">\(A \geq 0\)</span>, <span class="arithmatex">\(B &gt; 0\)</span>, e uma quantidade inteira <span class="arithmatex">\(K \geq 0\)</span> de casas
+decimais. Valores negativos e outras políticas de desempate exigem adaptar
+a regra.</p>
+<h3 id="escalas-de-calculo-e-de-exibicao">Escalas de cálculo e de exibição<a class="headerlink" href="#escalas-de-calculo-e-de-exibicao" title="Permanent link">&para;</a></h3>
+<p>Para exibir <span class="arithmatex">\(K\)</span> casas decimais, usamos uma escala
+<span class="arithmatex">\(S_{\mathrm{exibicao}} = 10^K\)</span>. Ela permite guardar como inteiro a quantidade
+que será separada em parte inteira e parte fracionária na saída.</p>
+<p>A escala usada no cálculo depende de estarmos calculando uma razão ou um
+percentual:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Resultado desejado</th>
+<th style="text-align: left;">Escala de cálculo</th>
+<th style="text-align: left;">Escala de exibição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Razão <span class="arithmatex">\(A/B\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(S_{\mathrm{calculo}} = 10^K\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(S_{\mathrm{exibicao}} = 10^K\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Percentual <span class="arithmatex">\(100A/B\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(S_{\mathrm{calculo}} = 10^{K+2}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(S_{\mathrm{exibicao}} = 10^K\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Em ambos os casos, procuramos o inteiro <span class="arithmatex">\(q\)</span> mais próximo de
+<span class="arithmatex">\(S_{\mathrm{calculo}}A/B\)</span>, com empates para cima. No percentual, o fator extra
+de 100 entra no cálculo, mas a exibição continua tendo <span class="arithmatex">\(K\)</span> casas decimais.</p>
+<h3 id="decidindo-o-arredondamento-com-quociente-e-resto">Decidindo o arredondamento com quociente e resto<a class="headerlink" href="#decidindo-o-arredondamento-com-quociente-e-resto" title="Permanent link">&para;</a></h3>
+<p>Defina <span class="arithmatex">\(N = S_{\mathrm{calculo}}A\)</span> e faça a divisão inteira:</p>
+<div class="arithmatex">\[N = aB + r, \qquad 0 \leq r &lt; B.\]</div>
+<p>O valor exato escalonado é <span class="arithmatex">\(a + r/B\)</span>. Para decidir qual inteiro está mais
+próximo, basta comparar a fração <span class="arithmatex">\(r/B\)</span> com <span class="arithmatex">\(1/2\)</span>:</p>
+<ul>
+<li>Se <span class="arithmatex">\(2r &lt; B\)</span>, a fração está abaixo da metade e mantemos <span class="arithmatex">\(q = a\)</span>.</li>
+<li>Se <span class="arithmatex">\(2r \geq B\)</span>, a fração está na metade ou acima dela e usamos <span class="arithmatex">\(q = a+1\)</span>.</li>
+</ul>
+<p>Podemos expressar essa decisão em uma única fórmula:</p>
+<div class="arithmatex">\[q = \left\lfloor \frac{2S_{\mathrm{calculo}}A + B}{2B} \right\rfloor.\]</div>
+<p>De fato, a fração dentro do piso é <span class="arithmatex">\(a + r/B + 1/2\)</span>. Se <span class="arithmatex">\(r/B &lt; 1/2\)</span>, seu
+piso é <span class="arithmatex">\(a\)</span>; caso contrário, é <span class="arithmatex">\(a+1\)</span>. Todos os valores usados para tomar a
+decisão são inteiros, sem precisar aproximar <span class="arithmatex">\(A/B\)</span> em ponto flutuante.</p>
+<p>No exemplo do percentual <span class="arithmatex">\(100 \times 1/128\)</span>, com quatro casas decimais:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Quantidade</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(S_{\mathrm{calculo}} = 10^6\)</span></td>
+<td style="text-align: right;">1.000.000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(N = S_{\mathrm{calculo}}A\)</span></td>
+<td style="text-align: right;">1.000.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quociente <span class="arithmatex">\(a\)</span> da divisão de <span class="arithmatex">\(N\)</span> por 128</td>
+<td style="text-align: right;">7812</td>
+</tr>
+<tr>
+<td style="text-align: left;">Resto <span class="arithmatex">\(r\)</span></td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td style="text-align: left;">Comparação <span class="arithmatex">\(2r\)</span> com <span class="arithmatex">\(B\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(128 = 128\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inteiro arredondado <span class="arithmatex">\(q\)</span></td>
+<td style="text-align: right;">7813</td>
+</tr>
+</tbody>
+</table>
+<p>O resto corresponde exatamente à metade do divisor. A política escolhida
+resolve o empate acrescentando 1 ao quociente.</p>
+<h3 id="formatacao-sem-voltar-ao-ponto-flutuante">Formatação sem voltar ao ponto flutuante<a class="headerlink" href="#formatacao-sem-voltar-ao-ponto-flutuante" title="Permanent link">&para;</a></h3>
+<p>Depois de calcular <span class="arithmatex">\(q\)</span>, faça outra divisão inteira, agora pela escala de
+exibição:</p>
+<div class="arithmatex">\[q = iS_{\mathrm{exibicao}} + f, \qquad 0 \leq f &lt; S_{\mathrm{exibicao}}.\]</div>
+<p><span class="arithmatex">\(i\)</span> fornece a parte inteira e <span class="arithmatex">\(f\)</span>, os dígitos da parte fracionária. Quando
+<span class="arithmatex">\(K &gt; 0\)</span>, escreva <span class="arithmatex">\(i\)</span>, o separador decimal e <span class="arithmatex">\(f\)</span> preenchido com zeros à esquerda
+até completar exatamente <span class="arithmatex">\(K\)</span> dígitos. Por exemplo, um resto de exibição 7 com
+<span class="arithmatex">\(K=4\)</span> precisa ser escrito como <code>0007</code>.</p>
+<p>No percentual acima, <span class="arithmatex">\(S_{\mathrm{exibicao}}=10000\)</span>, portanto <span class="arithmatex">\(i=0\)</span> e <span class="arithmatex">\(f=7813\)</span>:
+a saída é <code>0.7813</code>. Para <span class="arithmatex">\(K=0\)</span>, a escala de exibição é 1, e basta escrever
+o inteiro <span class="arithmatex">\(q\)</span>, sem separador decimal. Não é necessário converter o resultado
+para ponto flutuante em nenhuma dessas etapas.</p>
+<h3 id="implementacoes-e-limites">Implementações e limites<a class="headerlink" href="#implementacoes-e-limites" title="Permanent link">&para;</a></h3>
+<p>As implementações estão em
+<a href="../../c/expressoes/#arredondamento-exato-com-aritmetica-inteira">C</a>,
+<a href="../../cpp/expressoes/#arredondamento-exato-com-aritmetica-inteira">C++</a> e
+<a href="../../python/expressoes/#arredondamento-exato-com-aritmetica-inteira">Python</a>.
+Cada seção apresenta o código, a escolha dos tipos e a formatação da saída.</p>
+<p>Em tipos inteiros de largura fixa, todos os intermediários precisam caber:
+o cálculo das escalas, <span class="arithmatex">\(S_{\mathrm{calculo}}A\)</span>,
+<span class="arithmatex">\(2S_{\mathrm{calculo}}A+B\)</span> e <span class="arithmatex">\(2B\)</span>, além do resultado. Um resultado final
+pequeno não garante que os valores intermediários também sejam pequenos.</p>
+<p>Esse caminho mantém exatos os dados inteiros da entrada; converter antes um
+valor aproximado de ponto flutuante para inteiro não recupera automaticamente
+o decimal originalmente desejado.</p>
+<p>O ponto flutuante continua adequado para muitas medidas e cálculos numéricos.
+A escolha depende dos valores envolvidos, do erro aceitável e da regra exigida
+para a resposta.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Última atualização">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="24 de novembro de 2026 01:47:29 -03">24 de novembro de 2026 01:47:29</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Criado em">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="24 de novembro de 2026 01:47:29 -03">24 de novembro de 2026 01:47:29</span>
+  </span>
+
+    
+    
+      
+  
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Contribuidores">
+      
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+      
+    </span>
+    <nav>
+      Daniel Correa Lobato
+    </nav>
+  </span>
+
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../conversao_bases/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Representação e conversão entre bases">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Representação e conversão entre bases
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../fluxograma/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Fluxogramas">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Fluxogramas
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://dclobato.github.io/programacao">Notas de aula de programação em C, C++ e Python</a> por <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="http://lattes.cnpq.br/2389356405672150">Daniel Corrêa Lobato</a> está licenciado sob <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt=""></a></p>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/TINF-IFSP-RioPreto" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.footer", "header.autohide", "content.code.copy", "navigation.tracking", "navigation.indexes", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="../../js/timeago.min.js"></script>
+      
+        <script src="../../js/timeago_mkdocs_material.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
